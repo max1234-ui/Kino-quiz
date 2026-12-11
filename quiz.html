@@ -1,8 +1,142 @@
 <!DOCTYPE html>
 <html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Best group everrrrr</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
 <body>
-    <h1>Kino Quiz</h1>
-    <p>Welcome to the Quiz!</p>
-    <h5> if you get 5/5 you are a true Kino fan!</h5>
+    <main class="quiz">
+        <h1>Kino Quiz</h1>
+        <p> if you get 5/5 you are a true Kino fan!</p>
+
+        <section id="quiz_box">
+            <p id="progress"></p>
+            <h2 id="question"></h2>
+            <div id="answers"></div>
+            <p id="feedback"></p>
+            <button id="next" class="hidden">Next Question</button>
+        </section>
+
+        <section id="result" class="hidden">
+            <h2 id="score"></h2>
+            <p id="message"></p>
+            <button id="restart">Restart Quiz</button>
+        </section>
+
+        <p><a href="index.html">Back to Home</a></p>
+    </main>
+
+    <script>
+        const questions = [
+            {
+                question: "when was the group Kino formed?",
+                answers: ["1981", "1982", "1983", "1985"],
+                correct: 0
+            },
+            {
+                question: "what does the word \"kino\" mean in Russdian?",
+                answers: ["cinema", "rock", "art", "theater"],
+                correct: 0
+            },
+            {
+                question: "In which City was the group Kino formed ?",
+                answers: ["Saint Petersburg", "Moscow", "Novosibirsk", "Kazan"],
+                correct : 0
+            },
+            {
+                question: "what does the song \" gruppa krovi\" mean in english ?",
+                answers: ["togethere by blood", "group of crows", "blood type", "blood group"],
+                correct: 2
+            },
+            {
+                question : "How did victor tsoy die ?",
+                answers: ["jupiter 2011 accident", "assasinated by soviet governement", "poisoned by KGB", "car accident", "drug overdose"],
+                correct : 3
+            }
+        ];
+        const progressEl = document.getElementById("progress");
+        const questionEl = document.getElementById("question");
+        const answersEl = document.getElementById("answers");
+        const quizBox = document.getElementById("quiz_box");
+        const feedbackEl = document.getElementById("feedback");
+        const messageEl = document.getElementById("message");
+        const restartBtn = document.getElementById("restart");
+        const nextBtn = document.getElementById("next");
+        const resultBoxwww = document.getElementById("result");
+        const resultBox = document.getElementById("result");
+        const scoreEl = document.getElementById("score");
+
+        let current = 0;
+        let score = 0;
+        function showQuestion() {
+            const q = questions[current];
+            progressEl.textContent ="question " + (current + 1) + " of " + questions.length;
+            questionEl.textContent = q.question;
+            feedbackEl.textContent = "";
+            answersEl.innerHTML = "";
+            nextBtn.classList.add("hidden");
+
+            q.answers.forEach(function (text, index) {
+                const button = document.createElement("button");
+                button.textContent = text;
+                button.className = "answer";
+                button.addEventListener("click", function () {
+                    chooseAnswer(index);
+                });
+                answersEl.appendChild(button);
+            });
+        }
+
+        function chooseAnswer(index) {
+            const buttons = answersEl.querySelectorAll("button");
+            const q = questions[current];
+
+            buttons.forEach(function (b) { b.disabled = true; });
+
+            buttons[q.correct].classList.add("right");
+
+            if (index === q.correct) {
+                score++;
+                feedbackEl.textContent = "correct"
+            } else {
+                buttons[index].classList.add("wrong")
+                feedbackEl.textContent = "Not quite. The right answer is: " + q.answers[q.correct];
+            }
+
+            nextBtn.textContent = (current === questions.length - 1) ? "wanna see how you did?" : "Next question";
+            nextBtn.classList.remove("hidden");
+        }
+
+        nextBtn.addEventListener("click", function () {
+            current++;
+            if (current < questions.length) {
+                showQuestion();
+            } else {
+                showResult();
+            }
+        });
+
+        function showResult() {
+            quizBox.classList.add("hidden");
+            resultBox.classList.remove("hidden");
+            scoreEl.textContent = "You got " + score + " / " + questions.length;
+            if (score === questions.length) {
+                messageEl.textContent = "dammm not bad so you do know stuff about this group .. ready for level 2 ?"
+            } else {
+                messageEl.textContent = "too much procrastinating gotta try again and listen to some more music and study "
+            }
+        }
+
+        restartBtn.addEventListener("click", function () {
+            score = 0;
+            current = 0;
+            resultBox.classList.add("hidden");
+            quizBox.classList.remove("hidden");
+            showQuestion();
+        });
+        showQuestion();
+    </script>
 </body>
-</html>
+</html> 
